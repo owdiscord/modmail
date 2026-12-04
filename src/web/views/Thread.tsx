@@ -240,7 +240,7 @@ const MessageRow: FC<{ msg: CollapsedThreadMessage }> = async ({ msg }) => {
             <time>{msg.created_at.toLocaleString()}</time>
           </div>
           :
-          <div class="msg-header" data-role-colour={msg.message_type === ThreadMessageType.Chat ? 'moderator' : msg.role_name.toLowerCase()}>
+          <div class="msg-header" data-role-colour={msg.message_type === ThreadMessageType.Chat ? 'moderator' : (msg.role_name ?? 'Moderator').toLowerCase()}>
             <p data-tooltip={msg.user_id}>
               {hasAvatar ? (await getRegisteredUsername(db, msg.user_id) || msg.user_name) : msg.user_name}
               <Icon />
