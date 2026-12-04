@@ -160,7 +160,7 @@ export function useDb(): DbQuery {
 
       if (field.table === "threads" && field.name === "roles")
         return (JSON.parse(field.string() || "[]") || []).filter(
-          (s: string) => s && s.length,
+          (s: string) => s && s !== null && s.length,
         );
 
       return next();
